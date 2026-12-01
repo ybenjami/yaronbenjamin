@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import React from 'react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
+import remarkGfm from 'remark-gfm';
 import { highlight } from 'sugar-high';
 import { Architecture } from './architecture';
 import { Decision, Decisions, Stat, Stats } from './case-study';
@@ -58,6 +59,12 @@ const components = {
 };
 
 export function CustomMDX({ source }: { source: string }) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- custom components don't match MDXRemote's strict component type signature
-  return <MDXRemote source={source} components={components as any} />;
+  return (
+    <MDXRemote
+      source={source}
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- custom components don't match MDXRemote's strict component type signature
+      components={components as any}
+      options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+    />
+  );
 }
